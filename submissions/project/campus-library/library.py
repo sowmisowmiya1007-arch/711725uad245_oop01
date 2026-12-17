@@ -1,3 +1,4 @@
+
 class Library:
     def __init__(self, name):
         self.name = name
@@ -17,4 +18,13 @@ class Library:
         for item in self.items:
             result += f"\n- {item.describe()}, {item.loan_days()} days"
         return result
+
+    def __len__(self):
+        return len(self.items)
+
+    def __contains__(self, title):
+        return self.find(title) is not None
+
+    def __iter__(self):
+        return iter(self.items)
 
